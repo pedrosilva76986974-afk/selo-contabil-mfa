@@ -1,0 +1,14 @@
+.aut { max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+.aut .aviso { opacity: .75; font-size: .9rem; }
+.aut-form { display: grid; gap: .75rem; margin: 1.5rem 0; }
+.aut-form label { display: grid; gap: .25rem; }
+.aut-form input { padding: .6rem; font-size: 1rem; }
+.aut .erro { color: var(--vermelho-700); }
+.aut-lista { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.aut-item { border: 1px solid var(--borda); border-radius: var(--raio-g); background: var(--superficie); box-shadow: var(--sombra-1); padding: .9rem 1rem; display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; align-items: center; }
+.aut-item .conta { font-size: .9rem; opacity: .8; word-break: break-all; }
+.aut-item .codigo { font-family: ui-monospace, Consolas, monospace; font-size: 2rem; letter-spacing: .15em; text-align: left; color: var(--marinho-900); cursor: pointer; }
+.aut-item .barra { grid-column: 1 / -1; height: 4px; background: var(--n-100); border-radius: 2px; overflow: hidden; }
+.aut-item .barra span { display: block; height: 100%; background: var(--sucesso); transition: width 1s linear; }
+.aut-item .barra span.fim { background: var(--vermelho-700); }
+.aut-item button { font-size: .8rem; }

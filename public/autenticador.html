@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autenticador de teste</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="autenticador.css">
+</head>
+<body>
+  <main class="aut">
+    <h1>Autenticador de teste</h1>
+    <p class="aviso">Faz o papel do aplicativo do celular para testar o Selo Contábil. As chaves ficam só neste navegador. Não use com contas reais.</p>
+
+    <form id="form-conta" class="aut-form">
+      <label>Conta (e-mail)
+        <input id="nome" required placeholder="diego.auxiliar@escritorio.test" autocomplete="off">
+      </label>
+      <label>Chave mostrada no cadastro
+        <input id="chave" required placeholder="JBSWY3DPEHPK3PXP" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit" class="botao">Adicionar</button>
+      <p id="erro" class="erro" hidden></p>
+    </form>
+
+    <ul id="lista" class="aut-lista"></ul>
+    <p id="vazio" class="aviso">Nenhuma conta ainda. No cadastro do Selo Contábil, copie a chave que aparece em "Sem câmera? Digite a chave".</p>
+  </main>
+  <script src="autenticador.js"></script>
+</body>
+</html>

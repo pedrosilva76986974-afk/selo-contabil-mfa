@@ -1,0 +1,172 @@
+/* Selo Contábil — design system
+   Cores tiradas da logo: azul-marinho = confiança/estrutura, verde = acesso aprovado.
+   Âmbar e vermelho só para estado (aviso e erro), nunca como decoração. */
+:root {
+  /* Marca */
+  --marinho-900: #0b1e3f;
+  --marinho-800: #102a56;
+  --marinho-700: #1c3b70;
+  --marinho-100: #e7ecf5;
+  --verde-600: #16a36e;
+  --verde-700: #0f7d54;
+  --verde-100: #e3f5ec;
+
+  /* Neutros (ardósia, puxando para o azul da marca) */
+  --n-900: #172033;
+  --n-600: #5a6478;
+  --n-400: #98a1b3;
+  --n-200: #dde2ea;
+  --n-100: #eef1f6;
+  --n-50: #f6f8fb;
+  --branco: #ffffff;
+
+  /* Estados */
+  --ambar-700: #8a5a00;
+  --ambar-100: #fdf2dc;
+  --vermelho-700: #b42318;
+  --vermelho-100: #fde8e6;
+
+  /* Papéis (use estes nos componentes) */
+  --fundo: var(--n-50);
+  --superficie: var(--branco);
+  --texto: var(--n-900);
+  --texto-suave: var(--n-600);
+  --borda: var(--n-200);
+  --primaria: var(--marinho-800);
+  --primaria-hover: var(--marinho-700);
+  --sucesso: var(--verde-600);
+  --foco: #4f8ff7;
+
+  /* Escalas */
+  --esp-1: .25rem; --esp-2: .5rem; --esp-3: .75rem; --esp-4: 1rem; --esp-5: 1.5rem; --esp-6: 2rem; --esp-7: 3rem;
+  --raio-p: 6px; --raio-m: 10px; --raio-g: 14px; --raio-total: 999px;
+  --sombra-1: 0 1px 2px rgba(16, 42, 86, .06), 0 1px 3px rgba(16, 42, 86, .08);
+  --sombra-2: 0 4px 12px rgba(16, 42, 86, .10);
+  --fonte: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte-mono: "Cascadia Mono", Consolas, monospace;
+
+  font-family: var(--fonte);
+  color: var(--texto);
+  background: var(--fundo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+
+/* Tipografia: uma família só, como na logo; hierarquia por peso e tamanho */
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.015em; color: var(--marinho-900); }
+h1 { font-size: 1.85rem; margin: 0 0 var(--esp-1); }
+h2 { font-size: 1.25rem; margin: var(--esp-6) 0 var(--esp-3); }
+h3 { font-size: 1.05rem; margin: 0 0 var(--esp-2); }
+p { line-height: 1.6; }
+a { color: var(--marinho-700); text-underline-offset: 2px; }
+code, .mono { font-family: var(--fonte-mono); }
+
+/* Barra superior */
+.topo {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4);
+  padding: var(--esp-3) var(--esp-6); background: var(--marinho-800); color: var(--branco);
+  box-shadow: var(--sombra-2);
+}
+.marca { display: flex; align-items: center; gap: var(--esp-2); font-size: 1.15rem; letter-spacing: -.01em; }
+.marca svg { width: 30px; height: 30px; }
+.marca b { font-weight: 700; }
+.marca span span { color: #4fd39e; font-weight: 400; }
+nav { display: flex; gap: var(--esp-1); flex-wrap: wrap; }
+nav button { background: transparent; color: #c9d3e6; border: 0; padding: var(--esp-2) var(--esp-3); border-radius: var(--raio-p); font: inherit; cursor: pointer; }
+nav button:hover { background: var(--marinho-700); color: var(--branco); }
+nav button[aria-current="page"] { background: var(--marinho-700); color: var(--branco); box-shadow: inset 0 -2px 0 var(--sucesso); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 2.2rem var(--esp-5) 4rem; outline: none; }
+.estreito { max-width: 440px; margin: var(--esp-6) auto; }
+.sub { color: var(--texto-suave); margin: 0 0 var(--esp-5); }
+
+/* Cartão */
+.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-g); padding: var(--esp-5); box-shadow: var(--sombra-1); }
+.cartao + .cartao { margin-top: var(--esp-4); }
+.grade { display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+/* Formulário */
+label { display: block; font-weight: 600; font-size: .9rem; margin: var(--esp-4) 0 var(--esp-2); color: var(--marinho-900); }
+input, select {
+  width: 100%; padding: .65rem .8rem; border: 1px solid var(--borda); border-radius: var(--raio-m);
+  font: inherit; background: var(--branco); color: var(--texto); transition: border-color .15s, box-shadow .15s;
+}
+input:hover, select:hover { border-color: var(--n-400); }
+input:focus, select:focus { border-color: var(--marinho-700); box-shadow: 0 0 0 3px var(--marinho-100); outline: none; }
+button:focus-visible, a:focus-visible, .metodo:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.codigo { font-family: var(--fonte-mono); font-size: 1.6rem; letter-spacing: .4em; text-align: center; }
+.check { display: flex; gap: var(--esp-2); align-items: center; font-weight: 400; }
+.check input { width: auto; accent-color: var(--sucesso); }
+
+/* Botões: primário marinho, secundário contorno, perigo vermelho */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  padding: .65rem 1.15rem; border-radius: var(--raio-m); border: 1px solid var(--primaria);
+  background: var(--primaria); color: var(--branco); font: inherit; font-weight: 600; cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+.botao:hover { background: var(--primaria-hover); }
+.botao:active { transform: translateY(1px); }
+.botao:disabled { opacity: .55; cursor: wait; }
+.botao.claro { background: var(--branco); color: var(--primaria); border-color: var(--borda); }
+.botao.claro:hover { background: var(--marinho-100); border-color: var(--marinho-100); }
+.botao.perigo { background: var(--branco); color: var(--vermelho-700); border-color: #f3b8b2; }
+.botao.perigo:hover { background: var(--vermelho-100); }
+.botao.pequeno { padding: .35rem .7rem; font-size: .85rem; }
+.largo { width: 100%; margin-top: var(--esp-5); }
+.acoes { display: flex; gap: var(--esp-2); flex-wrap: wrap; margin-top: var(--esp-4); }
+
+/* Mensagens */
+.erro { color: var(--vermelho-700); background: var(--vermelho-100); border-left: 4px solid var(--vermelho-700); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-p); margin-top: var(--esp-4); }
+.alerta { background: var(--ambar-100); border-left: 4px solid var(--ambar-700); color: var(--ambar-700); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-p); margin-bottom: var(--esp-2); }
+
+/* Selo de nível: quanto mais forte o fator, mais "cheio" o selo */
+.selo { display: inline-block; padding: .15rem .65rem; border-radius: var(--raio-total); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.selo.fido2 { background: var(--sucesso); color: var(--branco); }
+.selo.totp { background: var(--verde-100); color: var(--verde-700); }
+.selo.recuperacao, .selo.aviso { background: var(--ambar-100); color: var(--ambar-700); }
+.selo.nenhum, .selo.alerta { background: var(--vermelho-100); color: var(--vermelho-700); }
+.selo.info { background: var(--n-100); color: var(--texto-suave); }
+
+/* Sistemas do painel */
+.recurso { display: flex; flex-direction: column; gap: var(--esp-2); border-top: 4px solid var(--sucesso); }
+.recurso.trancado { border-top-color: var(--n-400); background: repeating-linear-gradient(135deg, var(--n-50) 0 10px, var(--n-100) 10px 20px); }
+.recurso ul { margin: var(--esp-1) 0 0; padding-left: 1.1rem; color: var(--texto-suave); }
+
+/* Escolha do segundo fator */
+.metodos { display: grid; gap: var(--esp-2); margin-top: var(--esp-4); }
+.metodo { text-align: left; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-m); padding: var(--esp-3) var(--esp-4); cursor: pointer; font: inherit; transition: border-color .15s, box-shadow .15s; }
+.metodo:hover { border-color: var(--marinho-700); box-shadow: var(--sombra-2); }
+.metodo strong { display: block; color: var(--marinho-900); }
+.metodo span { color: var(--texto-suave); font-size: .88rem; }
+
+/* Cadastro TOTP e códigos */
+.qr { display: flex; gap: var(--esp-5); align-items: center; flex-wrap: wrap; margin: var(--esp-4) 0; }
+.qr img { border: 1px solid var(--borda); border-radius: var(--raio-m); background: var(--branco); padding: var(--esp-1); }
+.segredo { word-break: break-all; font-size: .85rem; background: var(--n-100); padding: var(--esp-2) var(--esp-3); border-radius: var(--raio-p); }
+.codigos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--esp-2); font-family: var(--fonte-mono); font-size: 1.05rem; background: var(--n-100); padding: var(--esp-4); border-radius: var(--raio-m); }
+
+/* Tabelas */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--borda); vertical-align: top; }
+th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-suave); background: var(--n-50); }
+tbody tr:hover td { background: var(--n-50); }
+td.num, th.num { text-align: center; }
+tr.vencedor td, tbody tr.vencedor:hover td { background: var(--verde-100); font-weight: 600; }
+tr.vencedor td:first-child { box-shadow: inset 4px 0 0 var(--sucesso); }
+.tabela { overflow-x: auto; }
+.nota { display: inline-block; min-width: 1.8rem; padding: .1rem .4rem; border-radius: var(--raio-p); font-weight: 700; }
+.nota.n1 { background: var(--vermelho-100); color: var(--vermelho-700); }
+.nota.n2 { background: var(--ambar-100); color: var(--ambar-700); }
+.nota.n3 { background: var(--verde-100); color: var(--verde-700); }
+
+.status-sessao { display: flex; gap: var(--esp-3); align-items: center; flex-wrap: wrap; color: var(--texto-suave); font-size: .9rem; }
+#aviso { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--marinho-900); color: var(--branco); padding: var(--esp-3) var(--esp-5); border-radius: var(--raio-m); box-shadow: var(--sombra-2); opacity: 0; transition: opacity .2s; pointer-events: none; }
+#aviso.visivel { opacity: 1; }
+.oculto { display: none !important; }
+
+@media (max-width: 640px) {
+  .topo { padding: var(--esp-3) var(--esp-4); flex-direction: column; align-items: flex-start; }
+  main { padding: 1.4rem var(--esp-4) var(--esp-7); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
