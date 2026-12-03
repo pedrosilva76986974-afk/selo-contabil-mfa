@@ -24,7 +24,7 @@ if (novas.length === 0) {
 }
 
 const senhas = novas.map(() => crypto.randomBytes(12).toString('base64url'));
-const arquivo = path.join(__dirname, '..', 'contas-ficticias.local.md');
+const arquivo = process.env.COFRE_CREDENCIAIS_FICTICIAS || path.join(__dirname, '..', 'contas-ficticias.local.md');
 const linhas = [
   '# Contas fictícias (não versionar)',
   '',

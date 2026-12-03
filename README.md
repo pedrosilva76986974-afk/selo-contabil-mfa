@@ -29,9 +29,23 @@ O protótipo implementa essa política com três perfis (auxiliar, analista de f
 - Navegador moderno (Edge, Chrome ou Firefox).
 - Para testar o FIDO2 com Windows Hello, uma chave USB ou um celular com passkey. Opcional: os demais recursos funcionam sem ela.
 
+## Rodar com Docker (recomendado)
+
+Não precisa instalar Node.js. Basta ter o [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e aberto. Na pasta `cofre-mfa`:
+
+```powershell
+docker compose up --build
+```
+
+Depois abra **http://localhost:3000**. Para parar, aperte `Ctrl+C` ou rode `docker compose down`.
+
+- Na primeira vez, o sistema cria as contas de teste e grava as senhas em `dados\contas-teste.local.md`.
+- O banco fica em `dados\cofre.db`. Os dados continuam mesmo depois de parar o Docker.
+- Para apagar tudo e começar do zero: `docker compose down`, apague a pasta `dados` e rode `docker compose up --build` de novo.
+
 ## Instalação
 
-Na pasta do projeto:
+Sem Docker, na pasta do projeto:
 
 ```powershell
 npm install

@@ -1,0 +1,16 @@
+# Sobe o Selo Contábil com um comando: docker compose up --build
+services:
+  app:
+    build: .
+    image: selo-contabil-mfa:latest
+    ports:
+      - "3000:3000"
+    # Os dados ficam na pasta ./dados do computador: o banco e as credenciais de teste.
+    volumes:
+      - ./dados:/app/dados
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/politica').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

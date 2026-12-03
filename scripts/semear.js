@@ -20,7 +20,7 @@ if (existentes > 0 && !process.argv.includes('--forcar')) {
 }
 
 const senhas = CONTAS.map(() => crypto.randomBytes(12).toString('base64url'));
-const arquivo = path.join(__dirname, '..', 'contas-teste.local.md');
+const arquivo = process.env.COFRE_CREDENCIAIS || path.join(__dirname, '..', 'contas-teste.local.md');
 const linhas = [
   '# Contas de teste (não versionar)',
   '',
